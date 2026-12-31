@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "fix/**", "perf/**", "feat/**"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  quinn-proto:
+    name: quinn-proto test & clippy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - name: Test quinn-proto
+        run: cargo test -p quinn-proto
+      - name: Clippy quinn-proto
+        run: cargo clippy -p quinn-proto --all-targets -- -D warnings -A deprecated
