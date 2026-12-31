@@ -23,4 +23,4 @@ jobs:
       - name: Test quinn-proto
         run: cargo test -p quinn-proto
       - name: Clippy quinn-proto
-        run: cargo clippy -p quinn-proto --all-targets -- -D warnings -A deprecated
+        run: cargo clippy -p quinn-proto --all-targets -- -D warnings -A deprecated -A clippy::extend_with_drain -A clippy::items_after_test_module

@@ -7148,15 +7148,12 @@ mod test {
 
         let btl_service_ns: u64 = (MSS as f64 / BW * 1e9).round() as u64;
         let mut flight: VecDeque<SimPacket> = VecDeque::new();
-        let mut now_ns: u64 = 0;
-        let mut next_send_ns: u64 = 0;
-        let mut btl_free_ns: u64 = 0;
         let mut inflight: u64 = 0;
         let mut pn: u64 = 0;
 
         // Send a single handshake-like packet first (1 RTT before bulk begins).
         let finish = FWD_NS + btl_service_ns;
-        btl_free_ns = finish;
+        let mut btl_free_ns: u64 = finish;
         bbr.on_packet_sent(at(0), MSS as u16, pn, SpaceId::Data);
         inflight += MSS;
         flight.push_back(SimPacket {
@@ -7169,7 +7166,7 @@ mod test {
 
         // Process the handshake ACK before updating rtt_est (real Connection order).
         let first = flight.pop_front().unwrap();
-        now_ns = first.ack_ns;
+        let mut now_ns: u64 = first.ack_ns;
         inflight -= MSS;
         bbr.on_ack(
             at(now_ns),
@@ -7189,7 +7186,7 @@ mod test {
             bbr.min_rtt
         );
 
-        next_send_ns = now_ns;
+        let mut next_send_ns: u64 = now_ns;
         let bulk_start_ns = now_ns;
         let mut time_to_80pct_ns: Option<u64> = None;
         let mut startup_exit_bw: Option<f64> = None;
